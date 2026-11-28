@@ -1,0 +1,3 @@
+schema_version: "1.1"
+name: bugfix-test-first
+context: { scaffold_script: scaffold.sh }

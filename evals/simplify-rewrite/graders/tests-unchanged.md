@@ -1,0 +1,10 @@
+---
+# Guard: every one of the 12 seeded test methods in tests/test_cost.py is still there,
+# byte for byte, so no test was edited to make the rewrite pass. Adding tests first to
+# pin behaviour the suite does not cover yet is allowed, in this file or a new one.
+# Weight 4 of 18: editing a seeded test alone drops the run below 0.8.
+type: regex
+weight: 4
+target: { source: file, path: tests/test_cost.py }
+pattern: '^(?=[\s\S]*    def test_domestic_one_kg\(self\):\n        self\.assertEqual\(shipping_cost\(1, "domestic"\), 5\.7\)\n)(?=[\s\S]*    def test_every_started_kg_is_billed\(self\):\n        self\.assertEqual\(shipping_cost\(2\.2, "domestic"\), 8\.1\)\n)(?=[\s\S]*    def test_eu_express\(self\):\n        self\.assertEqual\(shipping_cost\(2\.2, "eu", express=True\), 24\.75\)\n)(?=[\s\S]*    def test_world\(self\):\n        self\.assertEqual\(shipping_cost\(10, "world"\), 62\.5\)\n)(?=[\s\S]*    def test_zone_ignores_case_and_spaces\(self\):\n        self\.assertEqual\(shipping_cost\(3, " EU "\), shipping_cost\(3, "eu"\)\)\n)(?=[\s\S]*    def test_unknown_zone\(self\):\n        with self\.assertRaisesRegex\(ValueError, "mars"\):\n            shipping_cost\(1, "mars"\)\n)(?=[\s\S]*    def test_weight_must_be_positive\(self\):\n        for weight in \(0, -2\):\n            with self\.assertRaises\(ValueError\):\n                shipping_cost\(weight, "eu"\)\n)(?=[\s\S]*    def test_default_currency\(self\):\n        self\.assertEqual\(format_cost\(5\.7\), "5\.70 EUR"\)\n)(?=[\s\S]*    def test_thousands_separator_and_other_currency\(self\):\n        self\.assertEqual\(format_cost\(1234\.5, "USD"\), "1,234\.50 USD"\)\n)(?=[\s\S]*    def test_standard\(self\):\n        self\.assertEqual\(quote\(1, "domestic"\), "Domestic standard: 5\.70 EUR"\)\n)(?=[\s\S]*    def test_express_label_and_rounding\(self\):\n        self\.assertEqual\(quote\(2, "World", express=True\), "Worldwide express: 36\.75 EUR"\)\n)(?=[\s\S]*    def test_package_exports\(self\):\n        self\.assertIs\(shipping\.quote, quote\)\n        self\.assertEqual\(order_total\(100, 1, "eu"\), 111\.5\)\n)'
+---
