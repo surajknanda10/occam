@@ -11,7 +11,8 @@ Minimum means the least code for each thing asked, never fewer things. If the re
 
 ## 1. Size the task first
 
-- **Small and clear** (one file, and the request has only one reading: a rename, a typo, a one-line fix): do it, look for the project's tests and run them (search before deciding there are none), and report with the three labels from section 9, one short sentence each. No plan, no questions.
+- **Small and clear** (one file, and the request has only one reading: a rename or a typo): do it, look for the project's tests and run them (search before deciding there are none), and report with the three labels from section 9, one short sentence each. No plan, no questions.
+- **A bug fix is never in this group**, even a one-line one: follow section 6.
 - **Anything else**: go on to section 2.
 
 ## 2. Think before writing

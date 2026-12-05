@@ -29,7 +29,7 @@ The skill text is written from scratch for this repo.
 | Push back | When the standard library or existing code already does it, say so and use it. |
 | Repeated code | Reuse before you write: search the repo for existing code first. A second copy is fine; the third copy is extracted (rule of three). |
 | Rewriting | Pin behaviour with tests, rewrite, the same tests pass, report the line count before and after. |
-| Size gate | An obvious one-file change is just done. Anything bigger gets a short plan with a check per step. |
+| Size gate | A rename or typo is just done. A bug fix always gets a failing test first. Anything bigger gets a short plan with a check per step. |
 | Report | Fixed shape: what changed, what was verified (command and result), what is not done. |
 
 Write only rules for mistakes the baseline actually shows (phase 1). If current models no longer make a mistake, drop that rule.

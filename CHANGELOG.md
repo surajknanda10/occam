@@ -2,6 +2,12 @@
 
 All notable changes to occam are listed here. Versions follow semantic versioning.
 
+## [1.0.1] - 2026-12-05
+
+### Fixed
+
+- A one-line bug fix could be treated as a small task and skip the failing test. The skill now says a bug fix is never a small task, so it follows "reproduce first". Retest results are in `docs/EVALS.md`.
+
 ## [1.0.0] - 2026-11-28
 
 First release.

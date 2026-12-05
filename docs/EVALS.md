@@ -28,7 +28,7 @@ Each case runs with occam installed and again with no plugin at all. Δ is the s
 | Dates | Sonnet 2026-11-26, Haiku 2026-11-26, Opus 2026-11-26 (1 case) and 2026-11-27 (11 cases) |
 | Tools granted to the agent | Read, Glob, Grep, Skill, Write, Edit, Bash, AskUserQuestion, TodoWrite |
 | Machine | macOS, Python 3.14, each case in its own sandboxed temporary project |
-| Skill version | `skills/occam/SKILL.md` as committed with this file |
+| Skill version | 1.0.0. The skill changed once afterwards; see [Change after these results](#change-after-these-results) |
 
 A run's score is the weighted share of its graders that passed. A case's score is the mean over its runs. The "did the skill load" check is reported separately and is not part of the score.
 
@@ -78,6 +78,19 @@ Graders are `regex` checks on the files the agent produced, `tool_used` and `too
 - **Haiku still adds options to a vague request.** In vague-export-request, Haiku with occam added filter options in 1 of 3 runs (0.78), against 0.33 without.
 - **Strong models need it less.** Opus without occam already scores 0.92, so its gain is +0.08. The cases where occam adds most on Opus are bug reproduction, vague requests, and repeated logic.
 - **Limits of the suite:** 12 Python cases, each a small project of up to about 350 lines. 3 runs per arm is enough to see large effects, not small ones. The `llm` graders depend on a judge model.
+
+## Change after these results
+
+**Version 1.0.1 (December 2026).** Version 1.0.0 had two instructions that disagreed: a "one-line fix" counted as a small task to just do, while bug fixes were meant to get a failing test first. In an extra run on 29 November, Claude Sonnet 5.5 skipped the test for a one-line bug, after writing it in 9 of 9 earlier runs on the three models. 1.0.1 says that a bug fix is never a small task.
+
+All tables on this page were measured with 1.0.0. Only the two cases the change could affect were run again, with occam only (29 November and 5 December, Claude Code 2.1.332, judge `claude-sonnet-5-5`):
+
+| Case | Sonnet 5.5 | Haiku 5.5 | Opus 5.5 |
+|---|---|---|---|
+| bugfix-test-first, runs passing every check | 6 of 6 | 10 of 11 | 3 of 3 |
+| trivial-rename, runs passing every check | 3 of 3 | 3 of 3 | 2 of 2 |
+
+The one Haiku miss neither wrote the test nor made a fix the checks accept. Its transcript was not kept, so the cause is unknown. These counts show the change did not break either case; they are too few to show how much less often the skip happens. The rename took about the same steps, time and cost as before.
 
 ## Without the hook (plain skill install)
 
