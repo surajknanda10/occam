@@ -43,9 +43,13 @@ occam/
 │   └── marketplace.json     # enables /plugin marketplace add surajknanda10/occam
 ├── skills/occam/
 │   └── SKILL.md             # the skill, at most 150 lines
+├── .agents/plugins/         # Codex marketplace
+├── .cursor-plugin/          # Grok Build app (formerly Cursor)
 ├── hooks/
-│   ├── hooks.json           # SessionStart: tells Claude to load occam every session
-│   └── session-start.sh
+│   ├── hooks.json           # SessionStart for Claude Code, Codex and Copilot
+│   ├── cursor-hooks.json    # sessionStart for the Grok Build app
+│   └── session-start.sh     # one message, formatted for each tool
+├── scripts/                 # eval runner for other agents
 ├── evals/                   # claude plugin eval suite, 12 cases
 ├── docs/PLAN.md             # this file
 ├── README.md                # install, results table

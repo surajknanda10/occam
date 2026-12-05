@@ -1,0 +1,17 @@
+{
+  "name": "surajknanda",
+  "plugins": [
+    {
+      "name": "occam",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/surajknanda10/occam.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

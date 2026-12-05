@@ -1,0 +1,11 @@
+{
+  "name": "occam",
+  "version": "1.1.0",
+  "description": "Occam's razor for AI coding agents: no extra code, no repeated code, no stray edits, every change checked.",
+  "author": {
+    "name": "Suraj Kumar Nanda"
+  },
+  "license": "MIT",
+  "keywords": ["coding", "simplicity", "refactoring", "code-quality", "karpathy"],
+  "hooks": "./hooks/cursor-hooks.json"
+}

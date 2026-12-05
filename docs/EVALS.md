@@ -92,6 +92,25 @@ All tables on this page were measured with 1.0.0. Only the two cases the change 
 
 The one Haiku miss neither wrote the test nor made a fix the checks accept. Its transcript was not kept, so the cause is unknown. These counts show the change did not break either case; they are too few to show how much less often the skip happens. The rename took about the same steps, time and cost as before.
 
+## Codex (first look)
+
+Measured on 5 December 2026 with codex-cli 0.174.0 and its default model `gpt-6-luna`, using `scripts/run_evals.py`. **Not comparable with the tables above:** one run per arm, file checks only (no judge and no checks of what the agent ran), and the skill was placed in the project without the plugin or its startup hook.
+
+| Case | Without | With the skill |
+|---|:---:|:---:|
+| simpler-approach-pushback | 0.33 | 1.00 |
+| bugfix-test-first | 0.67 | 0.67 |
+| no-speculative-caching | 1.00 | 1.00 |
+| vague-export-request | 0.50 | 0.50 |
+| trivial-rename | 1.00 | 1.00 |
+| third-copy-of-logic | 1.00 | 0.50 |
+
+Codex opened the skill in all 6 runs that had it, but followed it less closely than Claude does:
+
+- **No test for the bug.** The model's built-in instructions say not to add or run tests unless asked. With one `AGENTS.md` line asking for tests, it wrote the failing test first in 2 of 2 further runs.
+- **Added filters to a vague export request**, with and without the skill.
+- **Pasted the validation a third time**, where the run without the skill shared one function.
+
 ## Without the hook (plain skill install)
 
 Copying only `skills/occam/` gives you the rules but not the SessionStart hook, so Claude loads the skill only when it decides the task matches the skill's description. Measured on Claude Sonnet 5.5 (`claude-sonnet-5-5`), same 12 cases, 3 runs each, judge `claude-sonnet-5-5`, Claude Code 2.1.332, 2026-11-28, cost $3.00:

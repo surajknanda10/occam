@@ -18,7 +18,7 @@
   <a href="#results">Results</a>
 </p>
 
-occam is a Claude Code plugin that makes the agent write the smallest change that fully does the job, then prove it works. It is inspired by Andrej Karpathy's notes on how coding agents go wrong, and its effect is measured, not assumed.
+occam is a plugin that makes your coding agent write the smallest change that fully does the job, then prove it works. It is built and measured on Claude Code. It is inspired by Andrej Karpathy's notes on how coding agents go wrong, and its effect is measured, not assumed.
 
 ## The Problem
 
@@ -51,7 +51,7 @@ It also has to **prove its work**: for a bug it first writes a test that fails, 
 On Claude Code 2.1.275 or later, one line does both: `/plugin install occam --marketplace surajknanda10/occam`
 
 > [!TIP]
-> Install the plugin rather than copying the skill. The plugin has a startup hook that loads occam in every session.
+> Install the plugin rather than copying the skill. In Claude Code its startup hook loads occam in every session.
 
 <details>
 <summary><b>Other ways to use it</b></summary>
@@ -59,9 +59,21 @@ On Claude Code 2.1.275 or later, one line does both: `/plugin install occam --ma
 <br>
 
 - **Plain skill, no hook:** copy `skills/occam/` into `~/.claude/skills/` (all your projects) or into a project's `.claude/skills/`. Claude then loads it only when it decides the task matches. In our test on Claude Sonnet 5.5 that was 18 of 36 runs.
-- **Other agents:** any agent that reads the Agent Skills format can use the same `skills/occam/` folder. We have only tested Claude Code.
+- **Other agents:** any agent that reads the Agent Skills format can use the same `skills/occam/` folder.
 
 </details>
+
+### Codex, Copilot and Grok Build
+
+| Tool | How to install | Tested so far |
+|---|---|---|
+| **Codex** | `codex plugin marketplace add surajknanda10/occam`<br>`codex plugin add occam@surajknanda`<br>Then approve the startup hook with `/hooks` | Install and startup hook; real sessions with the skill |
+| **Copilot CLI** | `copilot plugin marketplace add surajknanda10/occam`<br>`copilot plugin install occam@surajknanda` | Install, skill listing and startup hook (offline), not a real session |
+| **Grok Build** app (formerly Cursor) | **Customize** → **From GitHub Repository** → this repository's address | Not yet |
+| **Grok Build** terminal | `grok plugin marketplace add surajknanda10/occam`<br>`grok plugin install occam --trust`<br>The startup message does not reach the model here | Not yet |
+
+> [!IMPORTANT]
+> **On Codex, add one line to your project's `AGENTS.md`:** `When you change code, add and run tests to verify it, including a failing test first for a bug.` The Codex model we tested has a built-in rule not to add or run tests unless asked, which otherwise overrides occam's test-first rule.
 
 ## Results
 

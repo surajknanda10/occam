@@ -1,0 +1,16 @@
+{
+  "name": "surajknanda",
+  "owner": {
+    "name": "Suraj Kumar Nanda"
+  },
+  "metadata": {
+    "description": "Grok Build plugins by Suraj Kumar Nanda."
+  },
+  "plugins": [
+    {
+      "name": "occam",
+      "source": "./",
+      "description": "Occam's razor for AI coding agents: no extra code, no repeated code, no stray edits, every change checked."
+    }
+  ]
+}

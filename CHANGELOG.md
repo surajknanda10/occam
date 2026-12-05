@@ -2,6 +2,19 @@
 
 All notable changes to occam are listed here. Versions follow semantic versioning.
 
+## [1.1.0] - 2026-12-05
+
+### Added
+
+- Codex: `.agents/plugins/marketplace.json`, so `codex plugin add occam@surajknanda` works. Install and startup hook tested with codex-cli 0.137.0 and 0.174.0; first real sessions are in `docs/EVALS.md`. The README says which `AGENTS.md` line to add so Codex writes tests.
+- Grok Build app (formerly Cursor): `.cursor-plugin/` manifests and a session-start hook. Not tested yet.
+- Copilot CLI: the session-start hook prints the JSON that Copilot reads. Install, skill listing and startup hook tested with Copilot CLI 1.0.121 in offline mode, not a real session.
+- `scripts/run_evals.py`, to run the eval cases with agents other than Claude Code. It checks files only and needs Python 3.13 or newer and Node.js.
+
+### Changed
+
+- The session-start message no longer names a tool that only Claude Code has. Claude Code still loaded the skill in 8 of 8 check runs.
+
 ## [1.0.1] - 2026-12-05
 
 ### Fixed
