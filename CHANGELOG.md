@@ -2,12 +2,15 @@
 
 All notable changes to occam are listed here. Versions follow semantic versioning.
 
-## [Unreleased]
+## [1.1.2] - 2026-12-06
+
+The skill's rules are the same as in 1.1.1.
 
 ### Added
 
 - Plugin icon (`logo.png`, set as `icon` in `.claude-plugin/plugin.json`). Only Anthropic's plugin directory reads it; Claude Code ignores it.
 - Copilot CLI first look in `docs/EVALS.md`: with the plugin, 2 of 2 runs wrote the test; without it, 0 of 2.
+- Haiku check in `docs/EVALS.md`: 119 of 120 runs of `bugfix-no-tests` passed every check on 1.1.1. The other run wrote to a wrong file path and was denied; nothing in the skill names a path, so it is unchanged.
 
 ## [1.1.1] - 2026-12-06
 
