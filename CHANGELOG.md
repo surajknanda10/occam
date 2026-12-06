@@ -2,6 +2,12 @@
 
 All notable changes to occam are listed here. Versions follow semantic versioning.
 
+## [Unreleased]
+
+### Changed
+
+- Plugin icon redrawn: a bold black O cut by a razor line, on an amber disc in a dark rounded tile, with transparent corners.
+
 ## [1.1.2] - 2026-12-06
 
 The skill's rules are the same as in 1.1.1.
