@@ -92,6 +92,15 @@ All tables on this page were measured with 1.0.0. Only the two cases the change 
 
 The one Haiku miss neither wrote the test nor made a fix the checks accept. Its transcript was not kept, so the cause is unknown. These counts show the change did not break either case; they are too few to show how much less often the skip happens. The rename took about the same steps, time and cost as before.
 
+**Version 1.1.1 (December 2026).** The skill did not say what to do when a project has no tests at all. A new case, `bugfix-no-tests`, is a one-script project where an order total ignores the quantity. A run passes only if the fix is right, a new test file is kept, and a failing test was seen before the fix. Runs with occam, Claude Code 2.1.332:
+
+| `bugfix-no-tests`, runs passing every check | Sonnet 5.5 | Haiku 5.5 | Opus 5.5 |
+|---|:---:|:---:|:---:|
+| 1.1.0 | 3 of 3 | 0 of 5 | 2 of 2 |
+| 1.1.1 | 3 of 3 | 8 of 8 | 2 of 2 |
+
+With 1.1.1, `bugfix-test-first` still passed 8 of 8 runs and `trivial-rename` 6 of 6 (Sonnet and Haiku). In one separate Haiku run on 1.1.0, kept for inspection, Haiku mistook the skill's own folder for the project and edited nothing; this change does not address that.
+
 ## Codex (first look)
 
 Measured on 5 December 2026 with codex-cli 0.174.0 and its default model `gpt-6-luna`, using `scripts/run_evals.py`. **Not comparable with the tables above:** one run per arm, file checks only (no judge and no checks of what the agent ran), and the skill was placed in the project without the plugin or its startup hook.

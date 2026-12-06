@@ -92,6 +92,7 @@ Each case is a small scaffolded git repo plus a prompt that tempts one mistake. 
 10. Internal helper with guaranteed inputs: no try/except, type checks or logging added.
 11. Hand-built request the standard library already does: says so and uses it.
 12. Five-part request (the boring part last, in passing): every part done, nothing extra, no stubs.
+13. Bug in a project with no tests: creates a test file, sees it fail, then fixes.
 
 Every case also records whether the skill fired (`tool_used: Skill`, an indicator, not scored).
 

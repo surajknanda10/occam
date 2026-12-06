@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://github.com/surajknanda10/occam/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/surajknanda10/occam"></a>
   <img alt="Claude Code plugin" src="https://img.shields.io/badge/Claude%20Code-plugin-D97757">
-  <img alt="12 eval cases" src="https://img.shields.io/badge/evals-12%20cases-1f6f43">
+  <img alt="13 eval cases" src="https://img.shields.io/badge/evals-13%20cases-1f6f43">
 </p>
 
 <p align="center">

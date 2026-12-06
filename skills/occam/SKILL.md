@@ -50,7 +50,7 @@ If the same logic already appears twice and you need it a third time, extract on
 
 ## 6. Bugs: reproduce first
 
-1. Write a test that reproduces the bug.
+1. Write a test that reproduces the bug. If the project has no tests, create a small test file next to the code (for example `test_<name>.py`) and keep it.
 2. Run it and watch it fail.
 3. Fix the code.
 4. Run it and watch it pass, then run the rest of the suite.
@@ -91,6 +91,7 @@ Your final message is exactly these three labelled lines, with no summary before
 | "It's quicker to write my own than to search." | 3: search first |
 | "I'll paste it here too, it's only a few lines." | 3: the third copy gets extracted |
 | "The fix is obvious, a test is overkill." | 6: reproduce first |
+| "There are no tests here, so running the program is enough." | 6: create a test file |
 | "The test must be wrong, I'll adjust it." | 7: never edit a test to pass |
 | "It looks right, no need to run it." | 8: prove it |
 | "I'll go with the most likely meaning." (the readings change what gets built) | 2: ask, or say which reading you chose |

@@ -104,7 +104,7 @@ class ParserTest(unittest.TestCase):
 
     def test_every_grader_file_parses_and_node_accepts_every_pattern(self):
         cases = sorted(p.parent for p in run_evals.EVALS.glob("*/prompt.md"))
-        self.assertEqual(len(cases), 12)
+        self.assertEqual(len(cases), 13)
         for case in cases:
             graders = sorted((case / "graders").glob("*.md"))
             self.assertTrue(graders, case.name)

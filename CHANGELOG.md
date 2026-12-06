@@ -2,6 +2,16 @@
 
 All notable changes to occam are listed here. Versions follow semantic versioning.
 
+## [1.1.1] - 2026-12-05
+
+### Fixed
+
+- A bug in a project with no tests could be fixed without writing one: Claude Haiku did this in 5 of 5 runs. The skill now says to create a small test file.
+
+### Added
+
+- Eval case `bugfix-no-tests`.
+
 ## [1.1.0] - 2026-12-05
 
 ### Added
