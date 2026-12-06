@@ -120,6 +120,16 @@ Codex opened the skill in all 6 runs that had it, but followed it less closely t
 - **Added filters to a vague export request**, with and without the skill.
 - **Pasted the validation a third time**, where the run without the skill shared one function.
 
+## Copilot CLI (first look)
+
+Measured on 6 December 2026 with GitHub Copilot CLI 1.0.121 and its default model `mai-code-2-flash`, using `scripts/run_evals.py`. **Not comparable with the tables above:** one case, two runs per arm, and file checks only (no judge and no check of what order the agent ran things in).
+
+| Case | Without | With the plugin (1.1.1) |
+|---|:---:|:---:|
+| bugfix-no-tests | 0.50 | 1.00 |
+
+Without occam, Copilot fixed the bug in both runs and wrote no test. With the plugin, both runs wrote `test_cart.py` and ended with the Changed / Verified / Not done report. In the session logs of both runs the startup hook delivers its message and the model then loads the skill. A score covers two checks: the fix is correct, and a test file was added.
+
 ## Without the hook (plain skill install)
 
 Copying only `skills/occam/` gives you the rules but not the SessionStart hook, so Claude loads the skill only when it decides the task matches the skill's description. Measured on Claude Sonnet 5.5 (`claude-sonnet-5-5`), same 12 cases, 3 runs each, judge `claude-sonnet-5-5`, Claude Code 2.1.332, 2026-11-28, cost $3.00:

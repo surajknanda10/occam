@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parent.parent
 EVALS = ROOT / "evals"
 SKILL = ROOT / "skills" / "occam"
 
-# None of these has been run against the real tool; check the flags against your version.
+# Run against the real tool: codex and copilot. Not grok: check its flags against your version.
 PRESETS = {
     "codex": ["codex", "exec", "--ignore-user-config", "--ephemeral", "--sandbox", "workspace-write",
               "--skip-git-repo-check", "-C", "{dir}", "{prompt}"],

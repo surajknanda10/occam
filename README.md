@@ -68,7 +68,7 @@ On Claude Code 2.1.275 or later, one line does both: `/plugin install occam --ma
 | Tool | How to install | Tested so far |
 |---|---|---|
 | **Codex** | `codex plugin marketplace add surajknanda10/occam`<br>`codex plugin add occam@surajknanda`<br>Then approve the startup hook with `/hooks` | Install and startup hook; real sessions with the skill |
-| **Copilot CLI** | `copilot plugin marketplace add surajknanda10/occam`<br>`copilot plugin install occam@surajknanda` | Install, skill listing and startup hook (offline), not a real session |
+| **Copilot CLI** | `copilot plugin marketplace add surajknanda10/occam`<br>`copilot plugin install occam@surajknanda` | Install, startup hook and two real sessions: both wrote the test, and without occam neither did |
 | **Grok Build** app (formerly Cursor) | **Customize** → **From GitHub Repository** → this repository's address | Not yet |
 | **Grok Build** terminal | `grok plugin marketplace add surajknanda10/occam`<br>`grok plugin install occam --trust`<br>The startup message does not reach the model here | Not yet |
 

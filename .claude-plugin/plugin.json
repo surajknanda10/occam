@@ -6,5 +6,6 @@
     "name": "Suraj Kumar Nanda"
   },
   "license": "MIT",
-  "keywords": ["coding", "simplicity", "refactoring", "code-quality", "karpathy"]
+  "keywords": ["coding", "simplicity", "refactoring", "code-quality", "karpathy"],
+  "icon": "./logo.png"
 }
