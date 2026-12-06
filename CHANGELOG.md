@@ -2,7 +2,7 @@
 
 All notable changes to occam are listed here. Versions follow semantic versioning.
 
-## [1.1.1] - 2026-12-05
+## [1.1.1] - 2026-12-06
 
 ### Fixed
 
