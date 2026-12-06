@@ -99,7 +99,7 @@ The one Haiku miss neither wrote the test nor made a fix the checks accept. Its 
 | 1.1.0 | 3 of 3 | 0 of 5 | 2 of 2 |
 | 1.1.1 | 3 of 3 | 8 of 8 | 2 of 2 |
 
-With 1.1.1, `bugfix-test-first` still passed 8 of 8 runs and `trivial-rename` 6 of 6 (Sonnet and Haiku). In one separate Haiku run on 1.1.0, kept for inspection, Haiku mistook the skill's own folder for the project and edited nothing; this change does not address that.
+With 1.1.1, `bugfix-test-first` still passed 8 of 8 runs and `trivial-rename` 6 of 6 (Sonnet and Haiku). A later batch of 120 Haiku runs of `bugfix-no-tests` on 1.1.1 passed every check in 119. The other run loaded the skill and said it would write a test first, then wrote to a made-up path outside the project (built from the folder the eval was started in), was denied, and stopped with a proposal instead of retrying. A similar run was seen once on 1.1.0, but its trace was not kept. This is a path mistake by the model, and nothing in the skill names a path, so the skill is unchanged.
 
 ## Codex (first look)
 
