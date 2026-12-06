@@ -2,7 +2,9 @@
 
 All notable changes to occam are listed here. Versions follow semantic versioning.
 
-## [Unreleased]
+## [1.1.3] - 2026-12-06
+
+The skill's rules are the same as in 1.1.2.
 
 ### Changed
 
